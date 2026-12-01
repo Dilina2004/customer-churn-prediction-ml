@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Churn Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ChurnPredict</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/predict">Prediction</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="prediction-section">
+
+        <h1>Customer Churn Prediction</h1>
+
+        <p>Enter the customer's information below.</p>
+
+        <form class="prediction-form" method="POST" action="/predict">
+
+            <h2>Personal Information</h2>
+
+            <label>Gender</label>
+            <select name="gender">
+                <option>Female</option>
+                <option>Male</option>
+            </select>
+
+            <label>Senior Citizen</label>
+            <select name="SeniorCitizen">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Partner</label>
+            <select name="Partner">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+
+            <label>Dependents</label>
+            <select name="Dependents">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+
+            <h2>Account Information</h2>
+
+            <label>Tenure (Months)</label>
+            <input type="number" name="tenure" min="0" max="72" required>
+
+            <label>Contract</label>
+            <select name="Contract">
+                <option>Month-to-month</option>
+                <option>One year</option>
+                <option>Two year</option>
+            </select>
+
+            <label>Paperless Billing</label>
+            <select name="PaperlessBilling">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+
+            <label>Payment Method</label>
+            <select name="PaymentMethod">
+                <option>Electronic check</option>
+                <option>Mailed check</option>
+                <option>Bank transfer (automatic)</option>
+                <option>Credit card (automatic)</option>
+            </select>
+
+            <h2>Service Information</h2>
+
+            <label>Phone Service</label>
+            <select name="PhoneService">
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+
+            <label>Multiple Lines</label>
+            <select name="MultipleLines">
+                <option>No</option>
+                <option>Yes</option>
+                <option>No phone service</option>
+            </select>
+
+            <label>Internet Service</label>
+            <select name="InternetService">
+                <option>DSL</option>
+                <option>Fiber optic</option>
+                <option>No</option>
+            </select>
+
+            <label>Online Security</label>
+            <select name="OnlineSecurity">
+                <option>Yes</option>
+                <option>No</option>
+                <option>No internet service</option>
+            </select>
+
+            <label>Online Backup</label>
+            <select name="OnlineBackup">
+                <option>Yes</option>
+                <option>No</option>
+                <option>No internet service</option>
+            </select>
+
+            <label>Device Protection</label>
+            <select name="DeviceProtection">
+                <option>Yes</option>
+                <option>No</option>
+                <option>No internet service</option>
+            </select>
+
+            <label>Tech Support</label>
+            <select name="TechSupport">
+                <option>Yes</option>
+                <option>No</option>
+                <option>No internet service</option>
+            </select>
+
+            <label>Streaming TV</label>
+            <select name="StreamingTV">
+                <option>Yes</option>
+                <option>No</option>
+                <option>No internet service</option>
+            </select>
+
+            <label>Streaming Movies</label>
+            <select name="StreamingMovies">
+                <option>Yes</option>
+                <option>No</option>
+                <option>No internet service</option>
+            </select>
+
+            <h2>Billing Information</h2>
+
+            <label>Monthly Charges</label>
+            <input type="number" name="MonthlyCharges" step="0.01" min="0" required>
+
+            <label>Total Charges</label>
+            <input type="number" name="TotalCharges" step="0.01" min="0" required>
+
+            <button type="submit" class="btn">Predict Churn</button>
+
+        </form>
+    {% if prediction is defined %}
+
+    <div class="result-box">
+
+        {% if prediction == 1 %}
+            <h2 class="churn">High Churn Risk</h2>
+            <p>This customer is predicted to churn.</p>
+        {% else %}
+            <h2 class="no-churn">Low Churn Risk</h2>
+            <p>This customer is predicted not to churn.</p>
+        {% endif %}
+
+        <h3>Churn Probability: {{ probability }}%</h3>
+
+    </div>
+
+    {% endif %}
+
+    </section>
+
+</body>
+</html>

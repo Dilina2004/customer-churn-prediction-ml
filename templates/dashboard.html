@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - ChurnPredict</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">ChurnPredict</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+
+        <h1>Customer Churn Dashboard</h1>
+
+        <p>Explore customer churn statistics and insights.</p>
+
+
+        <!-- Dashboard Statistics -->
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Customers</h3>
+                <h2>{{ total_customers }}</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Churned Customers</h3>
+                <h2>{{ churned_customers }}</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Retained Customers</h3>
+                <h2>{{ retained_customers }}</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Churn Rate</h3>
+                <h2>{{ churn_rate }}%</h2>
+            </div>
+
+        </div>
+
+
+        <!-- Dashboard Charts -->
+
+        <div class="dashboard-charts">
+
+            <div class="chart-container">
+                <h3>Customer Churn Distribution</h3>
+
+                <canvas
+                    id="churnChart"
+                    data-labels='{{ churn_labels | tojson }}'
+                    data-values='{{ churn_values | tojson }}'>
+                </canvas>
+            </div>
+
+
+            <div class="chart-container">
+                <h3>Churn by Contract Type</h3>
+
+                <canvas
+                    id="contractChart"
+                    data-labels='{{ contract_labels | tojson }}'
+                    data-values='{{ contract_values | tojson }}'>
+                </canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Churn by Payment Method</h3>
+
+                <canvas
+                    id="paymentChart"
+                    data-labels='{{ payment_labels | tojson }}'
+                    data-values='{{ payment_values | tojson }}'>
+                </canvas>
+            </div>
+
+        </div>
+
+        <section class="model-performance">
+
+            <h2>Machine Learning Model Performance</h2>
+
+            <p class="performance-description">
+                Performance of the selected Balanced Logistic Regression model.
+            </p>
+
+            <div class="performance-cards">
+
+                <div class="performance-card">
+                    <h3>Accuracy</h3>
+                    <h2>73.81%</h2>
+                </div>
+
+                <div class="performance-card">
+                    <h3>Precision</h3>
+                    <h2>50.43%</h2>
+                </div>
+
+                <div class="performance-card">
+                    <h3>Recall</h3>
+                    <h2>78.34%</h2>
+                </div>
+
+                <div class="performance-card">
+                    <h3>F1-Score</h3>
+                    <h2>61.36%</h2>
+                </div>
+
+                <div class="performance-card">
+                    <h3>ROC-AUC</h3>
+                    <h2>84.16%</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- JavaScript Charts -->
+
+    <script>
+
+        // Customer Churn Distribution Chart
+
+        const churnCanvas = document.getElementById("churnChart");
+
+        const churnLabels = JSON.parse(churnCanvas.dataset.labels);
+        const churnValues = JSON.parse(churnCanvas.dataset.values);
+
+        new Chart(churnCanvas, {
+
+            type: "doughnut",
+
+            data: {
+                labels: churnLabels,
+
+                datasets: [{
+                    data: churnValues,
+                    backgroundColor: ["#2563eb", "#dc2626"]
+                }]
+            },
+
+            options: {
+                responsive: true
+            }
+
+        });
+
+
+        // Churn by Contract Type Chart
+
+        const contractCanvas = document.getElementById("contractChart");
+
+        const contractLabels = JSON.parse(contractCanvas.dataset.labels);
+        const contractValues = JSON.parse(contractCanvas.dataset.values);
+
+        new Chart(contractCanvas, {
+
+            type: "bar",
+
+            data: {
+                labels: contractLabels,
+
+                datasets: [{
+                    label: "Churn Rate (%)",
+                    data: contractValues,
+                    backgroundColor: "#2563eb"
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+
+                        title: {
+                            display: true,
+                            text: "Churn Rate (%)"
+                        }
+                    }
+                }
+            }
+
+        });
+
+        // Customer Churn by Payment Method Chart
+        const paymentCanvas = document.getElementById("paymentChart");
+
+        const paymentLabels = JSON.parse(paymentCanvas.dataset.labels);
+        const paymentValues = JSON.parse(paymentCanvas.dataset.values);
+
+        new Chart(paymentCanvas, {
+            type: "bar",
+            data: {
+                labels: paymentLabels,
+                datasets: [{
+                    label: "Churn Rate (%)",
+                    data: paymentValues,
+                    backgroundColor: "#16a34a"
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: "Churn Rate (%)"
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
